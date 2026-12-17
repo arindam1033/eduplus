@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+node_modules/
+dist/
+.env
+.pytest_cache/
+backend/models/*.joblib
+backend/models/early/*.joblib
+backend/models/metrics.json
+backend/models/feature_info.json
+backend/models/feature_importance.json

@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: edupulse-ai
+    runtime: docker
+    plan: free
+    region: oregon
+    autoDeploy: true
+    healthCheckPath: /api/ping
+    envVars:
+      - key: CORS_ORIGINS
+        value: "*"

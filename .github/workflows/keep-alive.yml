@@ -1,0 +1,27 @@
+name: Render Keep-Alive Uptime Ping
+
+on:
+  schedule:
+    # Pings every 10 minutes to reduce Render Free Tier 15-minute idle spin-downs.
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+jobs:
+  keep-alive:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check APP_URL and ping /api/ping
+        env:
+          APP_URL: ${{ vars.APP_URL }}
+        run: |
+          if [ -z "$APP_URL" ]; then
+            echo "APP_URL repository variable is not set yet."
+            echo "Set it in GitHub: Settings -> Secrets and variables -> Actions -> Variables -> APP_URL (e.g., https://edupulse-ai.onrender.com)"
+            exit 0
+          fi
+
+          TARGET="${APP_URL%/}/api/ping"
+          echo "Pinging $TARGET ..."
+          curl --fail --silent --show-error --retry 3 --retry-delay 5 --max-time 60 \
+            -w "\nHTTP %{http_code} | Total time: %{time_total}s\n" \
+            "$TARGET"
